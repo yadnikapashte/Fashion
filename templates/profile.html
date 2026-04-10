@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Profile | Fast Fashion</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="header scrolled">
+        <div class="container">
+            <a href="/shop" class="logo">FAST<span>FASHION</span></a>
+            <nav id="nav-links">
+                <a href="/shop">Home</a>
+                <a href="/products">Collection</a>
+                <a href="/cart">Cart</a>
+                <a href="/profile" class="active">Profile</a>
+                {% if session.get('user', {}).get('role') == 'admin' %}
+                <a href="/admin/dashboard">Admin</a>
+                {% endif %}
+                <a href="/logout">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 150px; min-height: 80vh;">
+        <div class="form-card reveal" id="profile-section" style="max-width: 800px; padding: 48px;">
+            <h2 class="serif" style="font-size: 2.5rem; margin-bottom: 40px; text-align: center;">Your Identity</h2>
+
+            <div class="profile-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 48px;">
+                <!-- Personal Info Column -->
+                <div style="background: var(--bg-light); padding: 32px; border-radius: var(--radius-md); border: 1.5px solid #eee;">
+                    <h3 class="serif" style="font-size: 1.2rem; margin-bottom: 24px; color: var(--primary);">Personal Details</h3>
+                    <div class="info-group" style="margin-bottom: 15px;">
+                        <label style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 5px;">Full Name</label>
+                        <span id="user-display-name" style="font-weight: 600; font-size: 1.1rem;">Loading...</span>
+                    </div>
+                    <div class="info-group" style="margin-bottom: 15px;">
+                        <label style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 5px;">Email Address</label>
+                        <span id="user-email" style="font-weight: 600;">{{ session['user']['email'] }}</span>
+                    </div>
+                    <div class="info-group">
+                        <label style="font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 5px;">Phone Number</label>
+                        <span id="user-phone" style="font-weight: 600;">Loading...</span>
+                    </div>
+                </div>
+
+                <!-- Shipping Info Column -->
+                <div style="background: var(--bg-light); padding: 32px; border-radius: var(--radius-md); border: 1.5px solid #eee;">
+                    <h3 class="serif" style="font-size: 1.2rem; margin-bottom: 24px; color: var(--primary);">Shipping Address</h3>
+                    <div id="address-display">
+                        <p id="user-address" style="font-weight: 600; margin-bottom: 5px; min-height: 1.2em;">Not set</p>
+                        <p id="user-city-zip" style="opacity: 0.7;">City, Zip Code</p>
+                    </div>
+                    <button class="btn btn-secondary" style="margin-top: 20px; font-size: 0.8rem; padding: 10px 15px;" onclick="toggleEditProfile()">Edit Info</button>
+                </div>
+            </div>
+
+            <!-- Edit Profile Form (Hidden by Default) -->
+            <div id="edit-profile-form" style="display: none; background: #fff; padding: 32px; border-radius: var(--radius-md); border: 1.5px solid var(--primary); margin-bottom: 48px; box-shadow: var(--shadow-soft);">
+                <h3 class="serif" style="margin-bottom: 24px;">Update Your Information</h3>
+                <form onsubmit="handleProfileUpdate(event)">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="input-group">
+                            <label>Full Name</label>
+                            <input type="text" id="edit-name" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="edit-phone" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Street Address</label>
+                        <input type="text" id="edit-address" placeholder="123 Fashion St">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div class="input-group">
+                            <label>City</label>
+                            <input type="text" id="edit-city" placeholder="Mumbai">
+                        </div>
+                        <div class="input-group">
+                            <label>Zip Code</label>
+                            <input type="text" id="edit-zip" placeholder="400001">
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 20px;">
+                        <button type="submit" class="btn btn-primary" style="flex: 2;">Save Changes</button>
+                        <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="toggleEditProfile()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <h3 class="serif" style="font-size: 1.8rem; margin-bottom: 24px;">Historical Selection</h3>
+            <div id="order-history-list" style="margin-bottom: 40px;">
+                <!-- Order history rendered here -->
+            </div>
+
+            <button class="btn btn-secondary" style="width: 100%; border-color: #ff4444; color: #ff4444;" onclick="signOut()">Sign Out</button>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div
+                style="border-top: 1px solid rgba(255,255,255,0.08); padding-top: 40px; text-align: center; color: rgba(255,255,255,0.4); font-size: 0.9rem;">
+                <p>© 2024 Fast Fashion. Your Secure Profile.</p>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

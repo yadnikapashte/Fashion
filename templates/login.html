@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | Fast Fashion</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <main class="auth-wrapper">
+        <div class="form-card reveal" id="login-section">
+            <h2 class="serif">Welcome to FastFashion</h2>
+            <p class="subtitle">Enter your credentials to access your account</p>
+
+            <form id="login-form">
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="login-email" required placeholder="name@example.com">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;">Sign In</button>
+            </form>
+
+            <div class="text-center" style="margin-top: 32px;">
+                <p style="color: var(--text-muted); font-size: 0.95rem;">
+                    New here? <a href="/signup"
+                        style="color: var(--primary); font-weight: 700; text-decoration: none;">Create an account</a>
+                </p>
+                <p style="margin-top: 16px; color: var(--text-muted); font-size: 0.8rem; opacity: 0.6;">
+                    Admin access? <span title="Use admin credentials"
+                        style="cursor: help; border-bottom: 1px dotted;">Log in above</span>
+                </p>
+            </div>
+        </div>
+    </main>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}?v=1.1"></script>
+</body>
+
+</html>

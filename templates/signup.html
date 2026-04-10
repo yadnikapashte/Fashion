@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Us | Fast Fashion</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    {% if session.get('user') %}
+    <header class="header scrolled">
+        <div class="container">
+            <a href="/shop" class="logo">FAST<span>FASHION</span></a>
+            <nav id="nav-links">
+                <a href="/shop">Home</a>
+                <a href="/products">Collection</a>
+                <a href="/profile" class="active">Profile</a>
+                <a href="/cart">Cart</a>
+            </nav>
+        </div>
+    </header>
+    {% endif %}
+
+    <main class="auth-wrapper">
+        <div class="form-card reveal">
+            <h2 class="serif">Welcome to FastFashion</h2>
+            <p class="subtitle">Join our community and start your journey</p>
+
+            <form id="signup-form">
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="reg-name" required placeholder="John Doe">
+                </div>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="reg-email" required placeholder="name@example.com">
+                </div>
+                <div class="input-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="reg-phone" required placeholder="+1 234 567 890">
+                </div>
+                <div class="input-group">
+                    <label>Create Password</label>
+                    <input type="password" id="reg-password" required placeholder="Min. 8 characters">
+                    <small style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 5px;">
+                        Must be 8+ chars with letters, numbers, and 1 symbol.
+                    </small>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 24px;">Create Account</button>
+            </form>
+
+            <div class="text-center" style="margin-top: 32px;">
+                <p style="color: var(--text-muted); font-size: 0.95rem;">
+                    Already have an account? <a href="/login"
+                        style="color: var(--primary); font-weight: 700; text-decoration: none;">Sign In</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    
+    <script src="{{ url_for('static', filename='script.js') }}?v=1.1"></script>
+</body>
+
+</html>

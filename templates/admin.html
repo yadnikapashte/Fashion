@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Management | Fast Fashion</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="header scrolled">
+        <div class="container">
+            <a href="/shop" class="logo">FAST<span>FASHION</span></a>
+            <nav id="nav-links">
+                <a href="/admin/dashboard">Dashboard</a>
+                <a href="/admin/inventory" class="active">Inventory</a>
+                <a href="/admin/orders">Orders</a>
+                <a href="/shop">User View</a>
+                <a href="/logout">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 150px; min-height: 80vh;">
+        <div style="margin-bottom: 60px;">
+            <h2 class="serif" style="font-size: 2.5rem; margin-bottom: 8px;">Inventory Control</h2>
+            <p style="color: var(--text-muted);">Manage your product catalog and visual identities.</p>
+        </div>
+
+        <div class="form-card" style="margin-bottom: 80px; max-width: 800px; padding: 40px;">
+            <h3 class="serif" style="margin-top: 0; font-size: 1.8rem; margin-bottom: 32px;">Publish New Identity</h3>
+            <form id="add-product-form" style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                <div class="input-group">
+                    <label>Product Designation</label>
+                    <input type="text" id="p-name" required placeholder="Lux Tailored Coat">
+                </div>
+                <div class="input-group">
+                    <label>Valuation (₹)</label>
+                    <input type="number" id="p-price" required placeholder="9900">
+                </div>
+                <div class="input-group" style="grid-column: span 2;">
+                    <label>Visual Identity (URL)</label>
+                    <input type="url" id="p-image" required placeholder="https://images.unsplash.com/...">
+                </div>
+                <button type="submit" class="btn btn-primary" style="grid-column: span 2;">Establish Product</button>
+            </form>
+        </div>
+
+        <div style="margin-bottom: 100px;">
+            <h3 class="serif" style="font-size: 2rem; margin-bottom: 32px;">Current Registry</h3>
+            <div class="glass-table-container reveal">
+                <table class="glass-table">
+                    <thead>
+                        <tr>
+                            <th>Ref ID</th>
+                            <th>Visual</th>
+                            <th>Designation</th>
+                            <th>Valuation</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-product-list">
+                        <!-- Products dynamically rendered -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p style="text-align: center; color: rgba(255,255,255,0.4); font-size: 0.9rem;">© 2024 Fast Fashion. Admin
+                Console.</p>
+        </div>
+    </footer>
+
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

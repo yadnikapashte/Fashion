@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Fast Fashion</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=2.0">
+</head>
+
+<body>
+
+    <header class="header scrolled">
+        <div class="container">
+            <a href="/shop" class="logo">FAST<span>FASHION</span></a>
+            <nav id="nav-links">
+                <a href="/admin/dashboard" class="active">Dashboard</a>
+                <a href="/admin/inventory">Inventory</a>
+                <a href="/admin/orders">Orders</a>
+                <a href="/shop">User View</a>
+                <a href="/logout">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 150px; min-height: 80vh;">
+        <div style="margin-bottom: 60px;">
+            <h2 class="serif" style="font-size: 2.5rem; margin-bottom: 8px;">Performance Overview <small style="font-size: 1rem; opacity: 0.5;">v2.0</small></h2>
+            <p style="color: var(--text-muted);">Real-time metrics for your fashion empire.</p>
+        </div>
+
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; margin-bottom: 80px;">
+            <div class="form-card text-center" style="padding: 40px; border: none; background: #fff;">
+                <h3
+                    style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;">
+                    Total Registry</h3>
+                <p style="font-size: 3.5rem; font-weight: 800; color: var(--primary); line-height: 1;"
+                    id="total-products">--</p>
+            </div>
+            <div class="form-card text-center" style="padding: 40px; border: none; background: #fff;">
+                <h3
+                    style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;">
+                    Active Sessions</h3>
+                <p style="font-size: 3.5rem; font-weight: 800; color: var(--primary); line-height: 1;">4</p>
+            </div>
+            <div class="form-card text-center" style="padding: 40px; border: none; background: #fff;">
+                <h3
+                    style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;">
+                    Conversion Rate</h3>
+                <p style="font-size: 3.5rem; font-weight: 800; color: var(--primary); line-height: 1;">12%</p>
+            </div>
+        </div>
+
+        <div class="form-card reveal" style="max-width: 100%; border: none; background: #fff; padding: 48px;">
+            <h3 class="serif" style="margin-top: 0; font-size: 2rem; margin-bottom: 32px;">Quick Actions</h3>
+            <div style="display: flex; gap: 24px; flex-wrap: wrap;">
+                <a href="/admin/inventory" class="btn btn-primary">Manage Inventory</a>
+                <a href="/admin/orders" class="btn btn-secondary">Review Orders</a>
+
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p style="text-align: center; color: rgba(255,255,255,0.4); font-size: 0.9rem;">© 2024 Fast Fashion. Admin
+                Console.</p>
+        </div>
+    </footer>
+
+    
+    <script src="{{ url_for('static', filename='script.js') }}?v=2.0"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const { count, error } = await supabaseClient.from('products').select('*', { count: 'exact', head: true });
+            if (!error) {
+                document.getElementById('total-products').textContent = count;
+            }
+        });
+    </script>
+</body>
+
+</html>

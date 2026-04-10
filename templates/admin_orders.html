@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Registry | Fast Fashion</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header class="header scrolled">
+        <div class="container">
+            <a href="/shop" class="logo">FAST<span>FASHION</span></a>
+            <nav id="nav-links">
+                <a href="/admin/dashboard">Dashboard</a>
+                <a href="/admin/inventory">Inventory</a>
+                <a href="/admin/orders" class="active">Orders</a>
+                <a href="/shop">User View</a>
+                <a href="/logout">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 150px; min-height: 80vh;">
+        <div style="margin-bottom: 60px;">
+            <h2 class="serif" style="font-size: 2.5rem; margin-bottom: 8px;">Order Registry</h2>
+            <p style="color: var(--text-muted);">Historical record of all client transactions.</p>
+        </div>
+
+        <div class="glass-table-container reveal" style="margin-bottom: 100px;">
+            <table class="glass-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Delivery Address</th>
+                        <th>Item Ordered</th>
+                        <th>Total Amount</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="all-orders-list">
+                    <!-- Orders will be loaded here -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p style="text-align: center; color: rgba(255,255,255,0.4); font-size: 0.9rem;">© 2024 Fast Fashion. Admin
+                Console.</p>
+        </div>
+    </footer>
+
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
